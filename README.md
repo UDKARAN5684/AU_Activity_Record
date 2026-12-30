@@ -1,54 +1,70 @@
-# React + TypeScript + Vite
+# AU Activity Record
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web app where university departments log their activities, and the Internal Quality Assurance Cell (IQAC) reviews and exports them.
 
-Currently, two official plugins are available:
+## Who uses it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Role | What they can do |
+|---|---|
+| **Head of department** | Add, edit and download activity records, and confirm that each reporting period is complete |
+| **IQAC** | Create activity types with their own fields, view and export records, see department confirmations, and manage users |
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Activity types with custom fields, such as text, number, date, link or a fixed list
+- Filters and CSV export for records
+- Email and password or Google sign-in, with email verification
+- Separate areas for each role
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Built with
+
+React 19, TypeScript, Vite, Tailwind CSS, Redux Toolkit and React Router, with Appwrite for sign-in, data and server functions.
+
+## Run it locally
+
+You need Node.js and an Appwrite project with the collections and functions listed below.
+
+```bash
+git clone https://github.com/UDKARAN5684/AU_Activity_Record.git
+cd AU_Activity_Record
+npm install
+cp .env.sample .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Fill in `.env` before you start the app:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Variable | Value |
+|---|---|
+| `VITE_APPWRITE_API_URL` | Appwrite API endpoint |
+| `VITE_APPWRITE_PROJECT_ID` | Appwrite project ID |
+| `VITE_DATABASE_ID` | Database ID |
+| `VITE_USER_COLLECTION_ID` | Users collection |
+| `VITE_DEPARTMENT_COLLECTION_ID` | Departments collection |
+| `VITE_ACTIVITIES_COLLECTION_ID` | Activities collection |
+| `VITE_CONFIRMATION_COLLECTION_ID` | Department confirmations collection |
+| `VITE_APPWRITE_CREATE_COLLECTION_FUNCTION_ID` | Function that creates an activity type |
+| `VITE_APPWRITE_UPDATE_COLLECTION_FUNCTION_ID` | Function that updates an activity type |
+| `VITE_APPWRITE_DELETE_USER_FUNCTION_ID` | Function that deletes a user |
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Checks types and builds for production |
+| `npm run lint` | Runs ESLint |
+| `npm run preview` | Serves the production build locally |
+
+## Project structure
+
+```text
+src/
+  api/appwrite.ts   All Appwrite calls
+  pages/hod/        Head of department screens
+  pages/iqac/       IQAC screens
+  pages/auth/       Sign-in, sign-up and email verification
+  routes/           Routes for each role
+  store/            Redux store
+  components/       Shared UI
 ```
